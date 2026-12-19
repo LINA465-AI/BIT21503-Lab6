@@ -1,0 +1,25 @@
+<!DOCTYPE html> 
+<html><body> 
+<h2>Student Management System</h2> 
+<p id="status"></p> 
+<table border="1"> 
+<tr><th>Matric</th><th>Name</th><th>Programme</th></tr> 
+<tbody id="rows"></tbody> 
+</table> 
+<script> 
+async function loadStudents() { 
+const res = await fetch('students.php'); 
+document.querySelector('#status').textContent = res.status; 
+if (!res.ok) return; 
+const data = await res.json(); 
+const rows = document.querySelector('#rows'); 
+rows.replaceChildren(); 
+data.forEach(s => { 
+const row = rows.insertRow(); 
+[s.matric,s.name,s.programme].forEach(v => { 
+row.insertCell().textContent = v; 
+}); 
+}); 
+} 
+loadStudents(); 
+</script></body></html> 

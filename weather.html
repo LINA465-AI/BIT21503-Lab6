@@ -1,0 +1,21 @@
+<!DOCTYPE html> 
+<html><body> 
+<h1>Temperature at UTHM</h1> 
+<p id="temp">Loading...</p> 
+<script> 
+const url = "https://api.open-meteo.com/v1/forecast" + 
+ "?latitude=1.86&longitude=103.09&current=temperature_2m" + 
+ "&timezone=Asia%2FKuala_Lumpur"; 
+async function showTemperature() { 
+  try { 
+    const res = await fetch(url); 
+    if (!res.ok) throw new Error("HTTP " + res.status); 
+    const data = await res.json(); 
+    document.querySelector("#temp").textContent = 
+      data.current.temperature_2m + " °C"; 
+  } catch (e) { 
+    document.querySelector("#temp").textContent = e.message; 
+  } 
+} 
+showTemperature(); 
+</script></body></html> 

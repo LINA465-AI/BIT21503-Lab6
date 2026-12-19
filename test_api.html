@@ -1,0 +1,36 @@
+<!DOCTYPE html> 
+<html><body> 
+<h2>Student API Tester</h2> 
+Matric: <input id="matric" value="API001"><br> 
+Name: <input id="name" value="Aina"><br> 
+Programme: <input id="programme" value="BIT"><br> 
+<button onclick="send('GET')">GET</button> 
+<button onclick="send('POST')">POST</button> 
+<button onclick="send('PUT')">PUT</button> 
+<button onclick="send('DELETE')">DELETE</button> 
+<pre id="output"></pre> 
+<script> 
+async function send(method) { 
+  const matric = document.querySelector('#matric').value; 
+  const name = document.querySelector('#name').value; 
+  const programme = document.querySelector('#programme').value; 
+  let url = 'students.php'; 
+  const options = {method: method}; 
+  if (method === 'PUT' || method === 'DELETE') { 
+    url += '?matric=' + encodeURIComponent(matric); 
+  } 
+  if (method === 'DELETE' && !confirm('Delete ' + matric + '?')) return; 
+  if (method === 'POST' || method === 'PUT') { 
+    options.headers = {'Content-Type': 'application/json'}; 
+    options.body = JSON.stringify({matric, name, programme}); 
+  } 
+  try { 
+    const res = await fetch(url, options); 
+    const body = await res.text(); 
+    document.querySelector('#output').textContent = 
+      method + ' ' + res.status + '\n' + (body || '(Empty body)'); 
+  } catch (e) { 
+    document.querySelector('#output').textContent = e.message; 
+  } 
+} 
+</script></body></html> 
